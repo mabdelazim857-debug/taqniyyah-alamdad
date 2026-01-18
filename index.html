@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAQNIYYAH AL-AMDAD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:#000;
+    color:#fff;
+}
+
+/* ===== PAGE BACKGROUND ===== */
+.page{
+    min-height:100vh;
+    background:url("background.jpg") center/cover no-repeat;
+    position:relative;
+}
+
+.page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+}
+
+.page>*{
+    position:relative;
+    z-index:1;
+}
+
+/* ===== LANGUAGE BUTTON ===== */
+.lang-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    padding:10px 22px;
+    border:none;
+    font-weight:800;
+    border-radius:6px;
+    background:#facc15;
+    cursor:pointer;
+    z-index:100;
+}
+
+/* ===== HEADER ===== */
+.header{
+    text-align:center;
+    padding:100px 20px 40px;
+}
+
+.company-name{
+    font-size:72px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.tagline{
+    font-size:26px;
+    margin-top:15px;
+    color:#facc15;
+}
+
+/* ===== BOXES ===== */
+.boxes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:40px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.box{
+    background:rgba(0,0,0,0.7);
+    border:2px solid #facc15;
+    border-radius:12px;
+    padding:30px 20px;
+    text-align:center;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.box:hover{
+    background:#facc15;
+    color:#000;
+}
+
+.box i{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.box h3{
+    font-size:22px;
+}
+
+/* ===== CONTENT ===== */
+.content{
+    display:none;
+    max-width:900px;
+    margin:auto;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.content h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.content p{
+    font-size:22px;
+    line-height:2;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background:rgba(0,0,0,0.9);
+    padding:20px;
+    text-align:center;
+}
+
+.footer span{
+    font-size:18px;
+    font-weight:700;
+}
+
+.footer .ar{
+    color:#facc15;
+}
+
+.footer .year{
+    color:#fff;
+    margin-right:10px;
+}
+
+/* ===== LANGUAGE ===== */
+.lang-en{display:none}
+
+/* ===== ROUA BUTTON ===== */
+.vision-btn{
+    display:block;
+    margin:20px auto;
+    padding:12px 28px;
+    background:#facc15;
+    color:#000;
+    font-weight:700;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.vision-btn:hover{
+    background:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<button class="lang-btn" id="toggleLang">English</button>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="lang-ar">
+        <div class="company-name">TAQNIYYAH AL-AMDAD</div>
+        <div class="tagline">مقاولات • صيانة • تشطيبات</div>
+    </div>
+
+    <div class="lang-en">
+        <div class="company-name">TAQNIYYAH AL-AMDAD</div>
+        <div class="tagline">Contracting • Maintenance • Finishing</div>
+    </div>
+</div>
+
+<!-- BOXES -->
+<div class="boxes">
+    <div class="box" onclick="showSection('home')">
+        <i class="fa-solid fa-building"></i>
+        <h3 class="lang-ar">الرئيسية</h3>
+        <h3 class="lang-en">Home</h3>
+    </div>
+
+    <div class="box" onclick="showSection('about')">
+        <i class="fa-solid fa-helmet-safety"></i>
+        <h3 class="lang-ar">من نحن</h3>
+        <h3 class="lang-en">About</h3>
+    </div>
+
+    <div class="box" onclick="showSection('services')">
+        <i class="fa-solid fa-tools"></i>
+        <h3 class="lang-ar">خدماتنا</h3>
+        <h3 class="lang-en">Services</h3>
+    </div>
+
+    <div class="box" onclick="showSection('contact')">
+        <i class="fa-solid fa-phone"></i>
+        <h3 class="lang-ar">تواصل معنا</h3>
+        <h3 class="lang-en">Contact</h3>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div id="home" class="content">
+    <h2 class="lang-ar">الرئيسية</h2>
+    <h2 class="lang-en">Home</h2>
+    <p class="lang-ar">
+        شركة متخصصة في المقاولات العامة والصيانة المتكاملة للمباني والمواقع.
+    </p>
+    <p class="lang-en">
+        Specialized in general contracting and integrated maintenance.
+    </p>
+
+    <!-- زرار رؤيتنا تحت الرئيسية -->
+    <button class="vision-btn" onclick="showSection('vision')">
+        <span class="lang-ar">رؤيتنا</span>
+        <span class="lang-en" style="display:none">Our Vision</span>
+    </button>
+</div>
+
+<!-- قسم من نحن -->
+<div id="about" class="content">
+    <h2 class="lang-ar">من نحن</h2>
+    <h2 class="lang-en">About Us</h2>
+
+    <p class="lang-ar">
+        شركة تقنية الإمداد للمقاولات والصيانة<br>
+        نحن شركة <strong>TAQNIYYAH AL-AMDAD</strong> متخصصة في المقاولات العامة، الصيانة المتكاملة، والتشطيبات للمنازل، المكاتب، والمشروعات الصناعية.<br>
+        نمتلك خبرة تزيد عن 10 سنوات، وفريقًا من المهندسين والفنيين المتخصصين، ونلتزم بأعلى معايير الجودة، الأمان، وسرعة التنفيذ.
+    </p>
+
+    <p class="lang-en" style="display:none">
+        TAQNIYYAH AL-AMDAD – Contracting & Maintenance Company<br>
+        We specialize in general contracting, integrated maintenance, and finishing for homes, offices, and industrial projects.<br>
+        We have over 10 years of experience, with a team of specialized engineers and technicians, committed to the highest standards of quality, safety, and fast execution.
+    </p>
+</div>
+
+<!-- قسم رؤيتنا -->
+<div id="vision" class="content">
+    <h2 class="lang-ar">رؤيتنا</h2>
+    <h2 class="lang-en">Our Vision</h2>
+
+    <p class="lang-ar">
+        تؤمن شركة TAQNIYYAH AL-AMDAD بقدرة أعمال المقاولات والصيانة على تحسين حياة العملاء وتطوير البنية التحتية للمجتمعات والمشروعات الصناعية.<br>
+        ومع تزايد الطلب على خدمات البناء والصيانة عالية الجودة، تلتزم الشركة بتقديم حلول مبتكرة وموثوقة لتلبية احتياجات العملاء بكفاءة وسرعة.<br>
+        نحرص على تطبيق أعلى معايير الجودة والسلامة في جميع أعمالنا، مع الالتزام بالاستدامة والحفاظ على الموارد لتحقيق أفضل النتائج للمجتمعات التي نخدمها.
+    </p>
+
+    <p class="lang-en" style="display:none">
+        TAQNIYYAH AL-AMDAD believes in the power of contracting and maintenance to improve clients’ lives and develop infrastructure for communities and industrial projects.<br>
+        With increasing demand for high-quality construction and maintenance services, the company is committed to providing innovative and reliable solutions to meet client needs efficiently and promptly.<br>
+        We ensure the highest standards of quality and safety in all our works, with a commitment to sustainability and resource conservation to achieve the best results for the communities we serve.
+    </p>
+</div>
+
+<!-- قسم خدماتنا -->
+<div id="services" class="content">
+    <h2 class="lang-ar">خدماتنا</h2>
+    <h2 class="lang-en">Services</h2>
+    <p class="lang-ar">
+        مقاولات عامة – تشطيبات – كهرباء – سباكة – صيانة
+    </p>
+    <p class="lang-en">
+        Contracting – Finishing – Electrical – Plumbing – Maintenance
+    </p>
+</div>
+
+<!-- قسم تواصل معنا -->
+<div id="contact" class="content">
+    <h2 class="lang-ar">تواصل معنا</h2>
+    <h2 class="lang-en">Contact</h2>
+    <p>📞 010XXXXXXX</p>
+    <p>📧 info@taqniyyah.com</p>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <span class="ar">شركة تقنية الإمداد</span>
+    <span class="year">© 2026</span>
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('.content').forEach(c=>c.style.display='none');
+    document.getElementById(id).style.display='block';
+}
+
+let ar=true;
+document.getElementById("toggleLang").onclick=function(){
+    document.querySelectorAll('.lang-ar').forEach(e=>e.style.display=ar?'none':'block');
+    document.querySelectorAll('.lang-en').forEach(e=>e.style.display=ar?'block':'none');
+    document.documentElement.dir=ar?'ltr':'rtl';
+    this.textContent=ar?'العربية':'English';
+    ar=!ar;
+};
+</script>
+
+</body>
+</html>
